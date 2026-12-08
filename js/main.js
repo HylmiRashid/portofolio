@@ -139,6 +139,37 @@ const projects = [
   }
 ];
 
+const certificates = [
+  {
+    id: 'smart-student-2024',
+    image: 'sertifikat1.jpg',
+    title: 'Juara 1 Smart Student Competition 2024',
+    category: 'Tingkat Sekolah · 2024',
+    description: 'Meraih Juara 1 pada Lomba Konfigurasi Jaringan Komputer melalui Router Tenda dalam kegiatan Smart Student Competition (S2C). Smart Student Competition adalah kompetisi sejurusan di SMKS Binong Permai yang diikuti oleh semua siswa SMKS Binong Permai yang memperlombakan keahlian pada setiap jurusannya. Kompetisi ini diselenggarakan oleh SMKS Binong Permai pada 22–26 Januari 2024. Di dalam lomba konfigurasi jaringan Router Tenda ini saya membuat sebuah jaringan hotspot melalui router tenda agar hotspot tersebut dapat diakses dengan orang lain'
+  },
+  {
+    id: 'eduversal-math-2024',
+    image: 'sertifikat2.jpg',
+    title: 'Finalis Eduversal Math Competition 2024',
+    category: 'Tingkat Nasional · 2024',
+    description: 'Sertifikat ini diberikan atas pencapaian saya yang berhasil memasuki partai final dalam Eduversal Math Competition (EMC). Eduversal Math Competition (EMC) adalah adalah kompetisi matematika tahunan berskala nasional di Indonesia untuk siswa kelas 4 SD hingga 12 SMA yang diselenggarakan oleh Eduversal Foundation. Kompetisi ini menggunakan sistem pemeringkatan per kelas, sudah terkurasi oleh Pusat Prestasi Nasional (Puspresnas), dan berlangsung sejak tahun 2019. Eduversal Math Competition 2024 ini diselenggarakan pada 26 Oktober 2024.'
+  },
+  {
+    id: 'smart-student-2025',
+    image: 'sertifikat3.jpg',
+    title: 'Juara 3 Smart Student Competition 2025',
+    category: 'Tingkat Sekolah · 2025',
+    description: 'Meraih Juara 3 dalam Lomba Konfigurasi Jaringan Mikrotik pada Smart Student Competition (S2C) yang diselenggarakan di SMKS Binong Permai. Lomba ini diselenggarakan pada 24 januari 2025.Smart Student Competition adalah kompetisi sejurusan di SMKS Binong Permai yang diikuti oleh semua siswa SMKS Binong Permai yang memperlombakan keahlian pada setiap jurusannya. Di dalam lomba ini saya membuat jaringan hotspot melalui mikrotik, membuat tampilan daro hotspot tersebut dan memblok sebuah IP website supaya tidak dapat diakses dengan jaringan tersebut.'
+  },
+  {
+    id: 'hacktiv8-ai-2026',
+    image: 'sertifikat4.jpg',
+    title: 'Pelatihan AI Productivity and AI API Integration for Developers',
+    category: 'Tingkat Nasional · 2026',
+    description: 'Menyelesaikan program Maju Bareng AI bersama Hacktiv8 Indonesia dengan materi AI Productivity and AI API Integration for Developers. Pelatihan berlangsung pada 5–14 Oktober 2026. Pelatihan AI Productivity and AI API Integration for Developers dari Hacktiv8 adalah kelas pelatihan yang melatih developer menggunakan AI tools untuk mempercepat alur kerja pengembangan sekaligus mengintegrasikan API AI seperti Gemini AI API ke dalam aplikasi'
+  }
+];
+
 // ── SCROLL ANIMATION ──
 const sections = document.querySelectorAll('.section');
 if ('IntersectionObserver' in window) {
@@ -281,6 +312,45 @@ if (detailContainer) {
     message.className = 'detail-description';
     message.textContent = 'Projek yang kamu cari tidak tersedia.';
     detailContainer.append(title, message);
+  }
+}
+
+// ── CERTIFICATE DETAIL PAGE ──
+const certificateDetailContainer = document.getElementById('certificateDetail');
+if (certificateDetailContainer) {
+  const certificateId = new URLSearchParams(window.location.search).get('id');
+  const certificate = certificates.find(item => item.id === certificateId);
+
+  if (certificate) {
+    document.title = `${certificate.title} | Portofolio`;
+
+    const image = document.createElement('img');
+    image.className = 'detail-image';
+    image.src = certificate.image;
+    image.alt = certificate.title;
+
+    const category = document.createElement('p');
+    category.className = 'detail-category';
+    category.textContent = certificate.category;
+
+    const title = document.createElement('h1');
+    title.className = 'detail-title';
+    title.textContent = certificate.title;
+
+    const description = document.createElement('p');
+    description.className = 'detail-description';
+    description.textContent = certificate.description;
+
+    addProjectImageFallback(image);
+    certificateDetailContainer.append(image, category, title, description);
+  } else {
+    const title = document.createElement('h1');
+    title.className = 'detail-title';
+    title.textContent = 'Sertifikat tidak ditemukan';
+    const message = document.createElement('p');
+    message.className = 'detail-description';
+    message.textContent = 'Sertifikat yang kamu cari tidak tersedia.';
+    certificateDetailContainer.append(title, message);
   }
 }
 
