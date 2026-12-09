@@ -329,6 +329,13 @@ if (certificateDetailContainer) {
     image.src = certificate.image;
     image.alt = certificate.title;
 
+    const imageLink = document.createElement('a');
+    imageLink.className = 'detail-image-link';
+    imageLink.href = certificate.image;
+    imageLink.target = '_blank';
+    imageLink.rel = 'noopener';
+    imageLink.append(image);
+
     const category = document.createElement('p');
     category.className = 'detail-category';
     category.textContent = certificate.category;
@@ -342,7 +349,7 @@ if (certificateDetailContainer) {
     description.textContent = certificate.description;
 
     addProjectImageFallback(image);
-    certificateDetailContainer.append(image, category, title, description);
+    certificateDetailContainer.append(imageLink, category, title, description);
   } else {
     const title = document.createElement('h1');
     title.className = 'detail-title';
