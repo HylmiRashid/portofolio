@@ -230,7 +230,13 @@ function renderProjects(category) {
     summary.textContent = project.summary;
     const detailLink = document.createElement('a');
     detailLink.className = 'project-detail-link';
-    detailLink.href = `project-detail.html?id=${encodeURIComponent(project.id)}`;
+    if (project.category === 'kewarganegaraan') {
+      detailLink.href = 'https://kewarganegaraannklmpk3.blogspot.com/?m=1';
+      detailLink.target = '_blank';
+      detailLink.rel = 'noopener noreferrer';
+    } else {
+      detailLink.href = `project-detail.html?id=${encodeURIComponent(project.id)}`;
+    }
     detailLink.textContent = 'Baca selengkapnya';
 
     body.append(title, summary, detailLink);
