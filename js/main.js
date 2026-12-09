@@ -14,7 +14,7 @@ const projects = [
     title: 'Tebak Kata Multiplayer',
     summary: 'Game tebak kata untuk dua pemain yang bermain secara bergantian.',
     description: 'Game tebak kata yang dapat dimainkan oleh dua orang, yang dimana kedua player bergantian menebak kata yang benar. Masing-masing Player diberikan 4 kesempatan untuk menebak kata yang benar. Setiap huruf pada kotak akan ditandai dengan 3 wara yang memiliki arti masing-masing, yaitu hijau (berarti huruf tersebut dan peletakan huruf tersebut sudah benar), kuning(berarti huruf tersebut termasuk dalam kata yang harus ditebak namun posisi hurufnya masih salah), dan abu-abu (berarti huruf tersebut tidak terdapat dalam kata yang ditebak)',
-    link: '#',
+    link: 'https://tebakalahylmi.vercel.app/',
     linkLabel: 'Mainkan game'
   },
   {
