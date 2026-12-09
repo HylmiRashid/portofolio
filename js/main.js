@@ -238,7 +238,7 @@ function renderProjects(category) {
     body.append(title, summary, detailLink);
     if (project.category === 'kewarganegaraan') {
       const blogLink = document.createElement('a');
-      blogLink.className = 'project-detail-link';
+      blogLink.className = 'project-detail-link project-blog-link';
       blogLink.href = citizenshipBlogUrl;
       blogLink.target = '_blank';
       blogLink.rel = 'noopener noreferrer';
@@ -318,7 +318,7 @@ if (detailContainer) {
     }
     if (project.category === 'kewarganegaraan') {
       const blogLink = document.createElement('a');
-      blogLink.className = 'detail-external-link';
+      blogLink.className = 'detail-external-link project-blog-link';
       blogLink.href = citizenshipBlogUrl;
       blogLink.target = '_blank';
       blogLink.rel = 'noopener noreferrer';

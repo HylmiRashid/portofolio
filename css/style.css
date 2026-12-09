@@ -862,6 +862,7 @@ nav {
 }
 .project-detail-link::after { content: ' →'; transition: transform .2s; }
 .project-detail-link:hover::after { transform: translateX(4px); }
+.project-blog-link { margin-left: 20px; }
 .project-empty { padding: 2rem; color: #64728a; text-align: center; }
 
 .reflek { width: 100%; max-width: none; text-align: justify; }
