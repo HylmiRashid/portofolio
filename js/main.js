@@ -139,6 +139,8 @@ const projects = [
   }
 ];
 
+const citizenshipBlogUrl = 'https://kewarganegaraannklmpk3.blogspot.com/?m=1';
+
 const certificates = [
   {
     id: 'smart-student-2024',
@@ -230,16 +232,20 @@ function renderProjects(category) {
     summary.textContent = project.summary;
     const detailLink = document.createElement('a');
     detailLink.className = 'project-detail-link';
-    if (project.category === 'kewarganegaraan') {
-      detailLink.href = 'https://kewarganegaraannklmpk3.blogspot.com/?m=1';
-      detailLink.target = '_blank';
-      detailLink.rel = 'noopener noreferrer';
-    } else {
-      detailLink.href = `project-detail.html?id=${encodeURIComponent(project.id)}`;
-    }
+    detailLink.href = `project-detail.html?id=${encodeURIComponent(project.id)}`;
     detailLink.textContent = 'Baca selengkapnya';
 
     body.append(title, summary, detailLink);
+    if (project.category === 'kewarganegaraan') {
+      const blogLink = document.createElement('a');
+      blogLink.className = 'project-detail-link';
+      blogLink.href = citizenshipBlogUrl;
+      blogLink.target = '_blank';
+      blogLink.rel = 'noopener noreferrer';
+      blogLink.textContent = 'Lihat blog';
+      body.appendChild(blogLink);
+    }
+
     card.append(preview, body);
     projectGrid.appendChild(card);
   });
@@ -309,6 +315,15 @@ if (detailContainer) {
       link.rel = 'noopener noreferrer';
       link.textContent = project.linkLabel;
       detailContainer.appendChild(link);
+    }
+    if (project.category === 'kewarganegaraan') {
+      const blogLink = document.createElement('a');
+      blogLink.className = 'detail-external-link';
+      blogLink.href = citizenshipBlogUrl;
+      blogLink.target = '_blank';
+      blogLink.rel = 'noopener noreferrer';
+      blogLink.textContent = 'Lihat blog Kewarganegaraan';
+      detailContainer.appendChild(blogLink);
     }
   } else {
     const title = document.createElement('h1');
